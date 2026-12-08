@@ -25,7 +25,12 @@ add_custom_command(
     OUTPUT ${CMAKE_BINARY_DIR}/latex.fmt
     COMMAND $<TARGET_FILE:${PROJECT_NAME}> --ini " latex.ltx" > /dev/null 2>&1
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-    DEPENDS ${PROJECT_NAME} 
+    DEPENDS
+        ${PROJECT_NAME}
+        ${CMAKE_SOURCE_DIR}/assets/formats/math-definitions.tex
+        ${CMAKE_SOURCE_DIR}/assets/formats/hyphen.tex
+        ${CMAKE_SOURCE_DIR}/assets/latex/fontmath.cfg
+        ${CMAKE_SOURCE_DIR}/assets/latex/preload.cfg
     COMMENT "Generating latex.fmt..."
 )
 

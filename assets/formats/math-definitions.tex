@@ -206,31 +206,31 @@
 \Umathchardef\matheth = 7 0 "000F0 % eth
 \Umathchardef\div = 2 0 "000F7 % divide sign
 \Umathchardef\Zbar = 0 0 "001B5 % impedance (latin capital letter z with stroke)
-\def\grave{\Umathaccent 7 0 "00300 } % grave accent
-\def\acute{\Umathaccent 7 0 "00301 } % acute accent
-\def\hat{\Umathaccent 7 0 "00302 } % circumflex accent
+\def\grave{\Umathaccent fixed 7 0 "00300 } % grave accent
+\def\acute{\Umathaccent fixed 7 0 "00301 } % acute accent
+\def\hat{\Umathaccent fixed 7 0 "00302 } % circumflex accent
 \def\widehat{\Umathaccent 7 0 "00302 } % circumflex accent
-\def\tilde{\Umathaccent 7 0 "00303 } % tilde
+\def\tilde{\Umathaccent fixed 7 0 "00303 } % tilde
 \def\widetilde{\Umathaccent 7 0 "00303 } % tilde
-\def\bar{\Umathaccent 7 0 "00304 } % macron
-\def\overbar{\Umathaccent 7 0 "00305 } % overbar embellishment
+\def\bar{\Umathaccent fixed 7 0 "00304 } % macron
+\def\overbar{\Umathaccent fixed 7 0 "00305 } % overbar embellishment
 \def\wideoverbar{\Umathaccent 7 0 "00305 } % stretchy overbar embellishment
-\def\breve{\Umathaccent 7 0 "00306 } % breve
+\def\breve{\Umathaccent fixed 7 0 "00306 } % breve
 \def\widebreve{\Umathaccent 7 0 "00306 } % stretchy breve
-\def\dot{\Umathaccent 7 0 "00307 } % dot above
-\def\ddot{\Umathaccent 7 0 "00308 } % dieresis
-\def\ovhook{\Umathaccent 7 0 "00309 } % combining hook above
-\def\ocirc{\Umathaccent 7 0 "0030A } % ring
-\def\check{\Umathaccent 7 0 "0030C } % caron
+\def\dot{\Umathaccent fixed 7 0 "00307 } % dot above
+\def\ddot{\Umathaccent fixed 7 0 "00308 } % dieresis
+\def\ovhook{\Umathaccent fixed 7 0 "00309 } % combining hook above
+\def\ocirc{\Umathaccent fixed 7 0 "0030A } % ring
+\def\check{\Umathaccent fixed 7 0 "0030C } % caron
 \def\widecheck{\Umathaccent 7 0 "0030C } % stretchy caron
-\def\candra{\Umathaccent 7 0 "00310 } % candrabindu (non-spacing)
-\def\oturnedcomma{\Umathaccent 7 0 "00312 } % combining turned comma above
-\def\ocommatopright{\Umathaccent 7 0 "00315 } % combining comma above right
-\def\droang{\Umathaccent 7 0 "0031A } % left angle above (non-spacing)
-% Skipped or unknown class: \UnicodeMathSymbol{"00330}{\wideutilde               }{\mathbotaccentwide}{under tilde accent (multiple characters and non-spacing)}%
-% Skipped or unknown class: \UnicodeMathSymbol{"00332}{\mathunderbar             }{\mathbotaccentwide}{combining low line}%
-% Skipped or unknown class: \UnicodeMathSymbol{"00338}{\notaccent                }{\mathaccentoverlay}{combining long solidus overlay}%
-% Skipped or unknown class: \UnicodeMathSymbol{"0034D}{\underleftrightarrow      }{\mathbotaccentwide}{underleftrightarrow accent}%
+\def\candra{\Umathaccent fixed 7 0 "00310 } % candrabindu (non-spacing)
+\def\oturnedcomma{\Umathaccent fixed 7 0 "00312 } % combining turned comma above
+\def\ocommatopright{\Umathaccent fixed 7 0 "00315 } % combining comma above right
+\def\droang{\Umathaccent fixed 7 0 "0031A } % left angle above (non-spacing)
+\def\wideutilde{\Umathaccent bottom 7 0 "00330 } % under tilde accent (multiple characters and non-spacing)
+\def\mathunderbar{\Umathaccent bottom 7 0 "00332 } % combining low line
+\def\notaccent{\Umathaccent overlay fixed 7 0 "00338 } % combining long solidus overlay
+\def\underleftrightarrow{\Umathaccent bottom 7 0 "0034D } % underleftrightarrow accent
 
 \def\not#1{%adapted from centernot
   \ifx#1=\mathrel{\char"02260}\else % Intercept \not= and use the native Unicode symbol
@@ -326,29 +326,29 @@
 \Umathchardef\closure = 3 0 "02050 % close up
 \Umathchardef\qprime = 0 0 "02057 % quadruple prime, not superscripted
 \Umathchardef\euro = 0 0 "020AC % euro sign
-\def\leftharpoonaccent{\Umathaccent 7 0 "020D0 } % combining left harpoon above
+\def\leftharpoonaccent{\Umathaccent fixed 7 0 "020D0 } % combining left harpoon above
 \def\overleftharpoon{\Umathaccent 7 0 "020D0 } % combining left harpoon above
-\def\rightharpoonaccent{\Umathaccent 7 0 "020D1 } % combining right harpoon above
+\def\rightharpoonaccent{\Umathaccent fixed 7 0 "020D1 } % combining right harpoon above
 \def\overrightharpoon{\Umathaccent 7 0 "020D1 } % combining right harpoon above
-\def\vertoverlay{\Umathaccent 7 0 "020D2 } % combining long vertical line overlay
+\def\vertoverlay{\Umathaccent fixed 7 0 "020D2 } % combining long vertical line overlay
 \def\overleftarrow{\Umathaccent 7 0 "020D6 } % combining left arrow above
 \def\overrightarrow{\Umathaccent 7 0 "020D7 } % combining left arrow above
-\def\vec{\Umathaccent 7 0 "020D7 } % combining right arrow above
-\def\dddot{\Umathaccent 7 0 "020DB } % combining three dots above
-\def\ddddot{\Umathaccent 7 0 "020DC } % combining four dots above
+\def\vec{\Umathaccent fixed 7 0 "020D7 } % combining right arrow above
+\def\dddot{\Umathaccent fixed 7 0 "020DB } % combining three dots above
+\def\ddddot{\Umathaccent fixed 7 0 "020DC } % combining four dots above
 \Umathchardef\enclosecircle = 0 0 "020DD % combining enclosing circle
 \Umathchardef\enclosesquare = 0 0 "020DE % combining enclosing square
 \Umathchardef\enclosediamond = 0 0 "020DF % combining enclosing diamond
 \def\overleftrightarrow{\Umathaccent 7 0 "020E1 } % combining left right arrow above
 \Umathchardef\enclosetriangle = 0 0 "020E4 % combining enclosing upward pointing triangle
-\def\annuity{\Umathaccent 7 0 "020E7 } % combining annuity symbol
-% Skipped or unknown class: \UnicodeMathSymbol{"020E8}{\threeunderdot            }{\mathbotaccent}{combining triple underdot}%
-\def\widebridgeabove{\Umathaccent 7 0 "020E9 } % combining wide bridge above
-% Skipped or unknown class: \UnicodeMathSymbol{"020EC}{\underrightharpoondown    }{\mathbotaccentwide}{combining rightwards harpoon with barb downwards}%
-% Skipped or unknown class: \UnicodeMathSymbol{"020ED}{\underleftharpoondown     }{\mathbotaccentwide}{combining leftwards harpoon with barb downwards}%
-% Skipped or unknown class: \UnicodeMathSymbol{"020EE}{\underleftarrow           }{\mathbotaccentwide}{combining left arrow below}%
-% Skipped or unknown class: \UnicodeMathSymbol{"020EF}{\underrightarrow          }{\mathbotaccentwide}{combining right arrow below}%
-\def\asteraccent{\Umathaccent 7 0 "020F0 } % combining asterisk above
+\def\annuity{\Umathaccent fixed 7 0 "020E7 } % combining annuity symbol
+\def\threeunderdot{\Umathaccent bottom fixed 7 0 "020E8 } % combining triple underdot
+\def\widebridgeabove{\Umathaccent fixed 7 0 "020E9 } % combining wide bridge above
+\def\underrightharpoondown{\Umathaccent bottom 7 0 "020EC } % combining rightwards harpoon with barb downwards
+\def\underleftharpoondown{\Umathaccent bottom 7 0 "020ED } % combining leftwards harpoon with barb downwards
+\def\underleftarrow{\Umathaccent bottom 7 0 "020EE } % combining left arrow below
+\def\underrightarrow{\Umathaccent bottom 7 0 "020EF } % combining right arrow below
+\def\asteraccent{\Umathaccent fixed 7 0 "020F0 } % combining asterisk above
 \Umathchardef\BbbC = 7 0 "02102 % /bbb c, open face c
 \Umathchardef\Eulerconst = 0 0 "02107 % euler constant
 \Umathchardef\mscrg = 7 0 "0210A % /scr g, script letter g
@@ -824,17 +824,17 @@
 \Umathchardef\rmoustache = 5 0 "023B1 % upper right or lower left curly bracket section
 \Umathchardef\sumtop = 0 0 "023B2 % summation top
 \Umathchardef\sumbottom = 0 0 "023B3 % summation bottom
-% Skipped or unknown class: \UnicodeMathSymbol{"023B4}{\overbracket              }{\mathover}{top square bracket}%
-% Skipped or unknown class: \UnicodeMathSymbol{"023B5}{\underbracket             }{\mathunder}{bottom square bracket}%
+\def\overbracket#1{\mathop{\Umathaccent 7 0 "023B4 {#1}}\limits} % top square bracket
+\def\underbracket#1{\mathop{\Umathaccent bottom 7 0 "023B5 {#1}}\limits} % bottom square bracket
 \Umathchardef\bbrktbrk = 0 0 "023B6 % bottom square bracket over top square bracket
 \Umathchardef\sqrtbottom = 0 0 "023B7 % radical symbol bottom
 \Umathchardef\lvboxline = 0 0 "023B8 % left vertical box line
 \Umathchardef\rvboxline = 0 0 "023B9 % right vertical box line
 \Umathchardef\varcarriagereturn = 0 0 "023CE % return symbol
-% Skipped or unknown class: \UnicodeMathSymbol{"023DC}{\overparen                }{\mathover}{top parenthesis (mathematical use)}%
-% Skipped or unknown class: \UnicodeMathSymbol{"023DD}{\underparen               }{\mathunder}{bottom parenthesis (mathematical use)}%
-% Skipped or unknown class: \UnicodeMathSymbol{"023DE}{\overbrace                }{\mathover}{top curly bracket (mathematical use)}%
-% Skipped or unknown class: \UnicodeMathSymbol{"023DF}{\underbrace               }{\mathunder}{bottom curly bracket (mathematical use)}%
+\def\overparen#1{\mathop{\Umathaccent 7 0 "023DC {#1}}\limits} % top parenthesis (mathematical use)
+\def\underparen#1{\mathop{\Umathaccent bottom 7 0 "023DD {#1}}\limits} % bottom parenthesis (mathematical use)
+\def\overbrace#1{\mathop{\Umathaccent 7 0 "023DE {#1}}\limits} % top curly bracket (mathematical use)
+\def\underbrace#1{\mathop{\Umathaccent bottom 7 0 "023DF {#1}}\limits} % bottom curly bracket (mathematical use)
 \Umathchardef\obrbrak = 0 0 "023E0 % top tortoise shell bracket (mathematical use)
 \Umathchardef\ubrbrak = 0 0 "023E1 % bottom tortoise shell bracket (mathematical use)
 \Umathchardef\trapezium = 0 0 "023E2 % white trapezium
@@ -1666,5 +1666,11 @@
 \def\int{\intop\nolimits}
 \Umathchardef\iintop = 1 0 "0222C
 \def\iint{\iintop\nolimits}
+\Umathchardef\iiintop = 1 0 "0222D
+\def\iiint{\iiintop\nolimits}
+\Umathchardef\iiiintop = 1 0 "02A0C
+\def\iiiint{\iiiintop\nolimits}
+\Umathchardef\ointop = 1 0 "0222E
+\def\oint{\ointop\nolimits}
 % \sqrt defined as \sqrtsign above
 

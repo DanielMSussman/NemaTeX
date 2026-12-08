@@ -88,10 +88,22 @@ function generate_math_setup(input_file::String, output_file::String)
                     comment = strip(comment[1:end-1])
                 end
 
-                if math_class == "mathaccent" || math_class == "mathaccentwide"
+                if math_class == "mathaccent"
+                    println(out, "\\def\\$macro_name{\\Umathaccent fixed 7 0 \"$hex_code } % $comment")
+                elseif math_class == "mathaccentwide"
                     println(out, "\\def\\$macro_name{\\Umathaccent 7 0 \"$hex_code } % $comment")
+                elseif math_class == "mathbotaccent"
+                    println(out, "\\def\\$macro_name{\\Umathaccent bottom fixed 7 0 \"$hex_code } % $comment")
+                elseif math_class == "mathbotaccentwide"
+                    println(out, "\\def\\$macro_name{\\Umathaccent bottom 7 0 \"$hex_code } % $comment")
+                elseif math_class == "mathaccentoverlay"
+                    println(out, "\\def\\$macro_name{\\Umathaccent overlay fixed 7 0 \"$hex_code } % $comment")
                 elseif math_class == "mathradical"
                     println(out, "\\def\\$macro_name{\\Uradical 0 \"$hex_code } % $comment")
+                elseif math_class == "mathover"
+                    println(out, "\\def\\$macro_name#1{\\mathop{\\Umathaccent 7 0 \"$hex_code {#1}}\\limits} % $comment")
+                elseif math_class == "mathunder"
+                    println(out, "\\def\\$macro_name#1{\\mathop{\\Umathaccent bottom 7 0 \"$hex_code {#1}}\\limits} % $comment")
                 elseif haskey(class_map, math_class)
                     cls = class_map[math_class]
                     println(out, "\\Umathchardef\\$macro_name = $cls 0 \"$hex_code % $comment")

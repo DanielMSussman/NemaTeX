@@ -78,6 +78,13 @@ include(${CMAKE_CURRENT_LIST_DIR}/HelperFunctions.cmake)
 find_package(Python3 COMPONENTS Interpreter REQUIRED) #for some dvi comparisons, and inspecting tagged pdfs
 find_program(DVITYPE_EXECUTABLE dvitype REQUIRED)
 
+add_library(nematex_test_utils INTERFACE)
+target_include_directories(nematex_test_utils INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(nematex_test_utils INTERFACE
+    $<$<CXX_COMPILER_ID:MSVC>:/UNDEBUG>
+    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-UNDEBUG>
+)
+
 add_subdirectory(triptest)
 add_subdirectory(etextrip)
 add_subdirectory(pageir)
@@ -87,4 +94,5 @@ add_subdirectory(checkpoint)
 add_subdirectory(newPrimitives)
 add_subdirectory(formula)
 add_subdirectory(unicode)
+add_subdirectory(fonts)
 

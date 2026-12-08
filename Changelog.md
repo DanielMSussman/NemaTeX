@@ -6,15 +6,19 @@ So, what is the scheme going to be? You should read the version numbers as an in
 
 Think of this as a Chaos Muppet approach to versioning in the 0.X phase, when the concept of a breaking change, a new feature, or a patch is very much up for debate anyway. You can see how far away from 1.0 we are just by reading the version string and, even better, it has the delightful property that the version number can increase by pure thought. Feature creep, here we come!
 
-I'm sorry if my obvious disregard for version parsers is upsetting. We should come up with a name for this scheme... strings of digits get eaten, but it's not really Ouroboros. Perhaps the Lernaean Hydra Scheme? Or Zeno's release candidate? I should probably add a milestone for "think of a good name."
+I'm sorry if my obvious disregard for version parsers is upsetting. We should come up with a name for this scheme... Perhaps the Lernaean Hydra Scheme? Or Zeno's release candidate? I should probably add a milestone for "think of a good name."
 
 # Current efforts:
+
+# 0.10.11.13.14.15.18.20.21.[14]
+
+* semantic system of setting up fonts
 
 # 0.8.10.11.13.14.15.18.20.21.[13]
 
 * unicode input in the scanner
 * finished migrating the engine to use the `reporter->emit(...)` subsystem for all diagnostics
-* Native opentype math
+* native opentype math
 
 # 0.8.10.11.13.14.15.16.18.20.21.[12]
 

@@ -48,7 +48,7 @@ This file was copied from `/usr/share/texlive/texmf-dist/tex/latex/graphics-def/
 
 ### `geometry.cfg`
 
-This is a custom file that Provides default paper size specifications (letter paper, 8.5in $\times$ 11in) for `geometry.sty` in NemaTeX.
+This is a custom file that Provides default paper size specifications (letter paper, 8.5in $\times$ 11in) for `geometry.sty` 
 
 ### `epstopdf-base.sty`
 
@@ -56,15 +56,11 @@ Copied from `/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.
 
 ### `fontmath.cfg`
 
-Configures native OpenType math using Latin Modern Math (`latinmodern-math.otf`). Pre-declares mathematical font encodings (`TU`, `OML`, `OMS`, `OMX`, `U`), registers NFSS math alphabet hooks (`\mathbf`, `\mathbb`, etc.) so packages like `bbold` can safely redeclare them, releases conflicting package commands (`\iint`, `\ulcorner`) while providing `\AtBeginDocument` fallbacks for default documents, defines standard LaTeX math aliases (`\mathellipsis`, `\to`, `\triangle`, `\circ`, `\bullet`, `\diamond`, etc.), and defines `\newcounteralias` for modern `amsthm` hook compatibility.
+Configures native OpenType math using Latin Modern Math (`latinmodern-math.otf`). This pre-declares mathematical font encodings (`TU`, `OML`, `OMS`, `OMX`, `U`), binds NemaTeX's virtual math alphabets (`\mathbf`, `\mathsf`, `\mathbb`, etc.) onto disjoint family slots `16--24` via `\Umathfamilyconfig` (avoiding collisions with LaTeX's `0--15` `\DeclareSymbolFont` range such as `AMSa`/`AMSb`), defines native OpenType horizontal extensible constructs (`\overbrace`, `\underbrace`, `\overbracket`, `\underbracket`, `\overparen`, `\underparen`), and uses a two-phase hook architecture (`package/amsmath/after`, `package/amsfonts/after`, `begindocument/before`, `begindocument/end`) so `amsmath`, `amsfonts`, and `amssymb` load against the standard kernel contract with zero warnings/redeclarations before upgrading to native OpenType glyphs.
 
 ### `hyperref.sty`
 
 A lightweight compatibility stub that intercepts `\usepackage{hyperref}` and forwards to `nohyperref.sty`, preventing unsupported driver specials (`hxetex.def`) and engine dimension checks from failing while providing standard dummy hyperref commands.
-
-### `language.dat`
-
-Copied from `/usr/share/texlive/texmf-dist/tex/generic/config/language.dat`, but stripped down to only load US hyphenation patterns... this is just a convenience to slim down the format file (which, in turn, shaves off a few milliseconds). Eventually: support lazy loading of hyph patterns from the fmt file, so that we can include the whole thing in the fmt file but only pay for what we use.
 
 ### `tulmr.fd`, `tulmss.fd`, `tulmtt.fd`, `tulmvtt.fd`, `tulmssq.fd`
 

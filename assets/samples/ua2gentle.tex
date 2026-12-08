@@ -574,9 +574,8 @@ only}. To start you must do the following (you type in the
 material that looks like typewriter type): 
 \beginlist
 \beginlist
-\item{(1)} allocate the files that \TeX{} will use by typing the 
+\item{(1)} allocate the files that \TeX{} will use by typing the following lines (while in MANTES): 
 \endlist
-following lines (while in MANTES): 
 \beginlist
 \itemitem{}  C: {\tt alloc da=source.tex format=vb,256,6144} 
 \itemitem{}  C: {\tt alloc da=dvi format=fb,1024,6144} 
@@ -585,9 +584,8 @@ following lines (while in MANTES):
 
 \beginlist
 \beginlist
-\item{(2)} Create a file called RUNTEX in your MANTES aggregate 
+\item{(2)} Create a file called RUNTEX in your MANTES aggregate containing the following JCL:
 \endlist
-containing the following JCL:
 \endlist 
 
 \beginuser 
@@ -604,9 +602,8 @@ exactly.
 
 \beginlist
 \beginlist
-\item{(3)} Create a file called PRINTTEX in your MANTES aggregate 
+\item{(3)} Create a file called PRINTTEX in your MANTES aggregate containing the following JCL:
 \endlist
-containing the following JCL:
 \endlist 
 
 \beginuser 
@@ -628,9 +625,8 @@ Here are the steps you use {\bf each time you run a job}.
 \item{(2)} save and submit your file using the commands 
 \itemitem{} C: {\tt save f/l to da=source.tex noseq} 
 \itemitem{} C: {\tt submit runtex} 
-\item{(3)} when you get a message saying that your job is finished, 
+\item{(3)} when you get a message saying that your job is finished, enter the command 
 \endlist
-enter the command 
 \beginlist
 \itemitem{} C: {\tt out <jobname>; list ttyout} 
 \endlist
@@ -665,9 +661,9 @@ As in (3), you can check on the status of your job while it is
 executing. 
 \beginlist
 \item{(5)} Pick up your output at the I/O window, sixth floor 
-\endlist
 Engineering building.  It usually takes about twenty minutes for the 
 output to be ready.  Ask for it by ``{\tt <jobname>}''. 
+\endlist
 
 \endlist
 

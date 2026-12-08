@@ -1,8 +1,3 @@
-add_compile_options(
-    $<$<CXX_COMPILER_ID:MSVC>:/UNDEBUG>
-    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-UNDEBUG>
-)
-
 add_executable(test_unicode_utils test_unicode_utils.cpp)
 
 target_include_directories(test_unicode_utils PRIVATE
@@ -11,8 +6,10 @@ target_include_directories(test_unicode_utils PRIVATE
 )
 
 target_link_libraries(test_unicode_utils PRIVATE
+    Scanner
     Utils
     nematex_compile_options
+    nematex_test_utils
 )
 
 add_test(NAME Test_UnicodeUtils COMMAND test_unicode_utils)

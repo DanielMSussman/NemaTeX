@@ -1,30 +1,9 @@
+#include "shared_test_utilities.h"
+
 #include "math/float_evaluator.h"
 
 #include <cmath>
 #include <string_view>
-
-static bool g_failed = false;
-
-#define ASSERT_TRUE(cond)                              \
-    do                                                 \
-        {                                              \
-        if (!(cond))                                   \
-            g_failed = true;                           \
-        } while (0)
-
-#define ASSERT_NEAR(val, expected, eps)                \
-    do                                                 \
-        {                                              \
-        if (std::abs((val) - (expected)) > (eps))      \
-            g_failed = true;                           \
-        } while (0)
-
-#define ASSERT_STR_EQ(val, expected)                   \
-    do                                                 \
-        {                                              \
-        if ((val) != (expected))                       \
-            g_failed = true;                           \
-        } while (0)
 
 void test_associativity_and_precedence(FloatEvaluator& eval)
     {
@@ -332,5 +311,5 @@ int main()
     test_strings_and_formatting(rad_eval);
     test_math_helpers_and_aliases(rad_eval);
 
-    return g_failed ? 1 : 0;
+    return TestUtils::exit_code();
     }

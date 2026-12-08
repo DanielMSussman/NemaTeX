@@ -670,5 +670,94 @@
         { "tag": "mi", "text": "x" }
       ]
     }
+  },
+  {
+    "id": "inline_top_accent",
+    "mode": "inline",
+    "parent_tag": "P",
+    "expected_tree": {
+      "tag": "math",
+      "children": [
+        {
+          "tag": "mover",
+          "children": [
+            {
+              "tag": "mrow",
+              "children": [
+                { "tag": "mi", "text": "x" }
+              ]
+            },
+            { "tag": "mo", "text": "\u20d7" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline_bottom_accent",
+    "mode": "inline",
+    "parent_tag": "P",
+    "expected_tree": {
+      "tag": "math",
+      "children": [
+        {
+          "tag": "munder",
+          "children": [
+            {
+              "tag": "mrow",
+              "children": [
+                { "tag": "mi", "text": "x" }
+              ]
+            },
+            { "tag": "mo", "text": "\u0330" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline_both_accent",
+    "mode": "inline",
+    "parent_tag": "P",
+    "expected_tree": {
+      "tag": "math",
+      "children": [
+        {
+          "tag": "munderover",
+          "children": [
+            {
+              "tag": "mrow",
+              "children": [
+                { "tag": "mi", "text": "x" }
+              ]
+            },
+            { "tag": "mo", "text": "\u0330" },
+            { "tag": "mo", "text": "\u0302" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline_overlay_accent",
+    "mode": "inline",
+    "parent_tag": "P",
+    "expected_tree": {
+      "tag": "math",
+      "children": [
+        {
+          "tag": "mrow",
+          "children": [
+            { "tag": "mo", "text": "\u0338" },
+            {
+              "tag": "mrow",
+              "children": [
+                { "tag": "mo", "text": "=" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

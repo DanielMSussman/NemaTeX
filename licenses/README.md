@@ -37,3 +37,9 @@ Copyright 2014 The Mozilla Foundation and Telefonica S.A. [github](https://githu
 Type designers: Erik Spiekermann and Ralph du Carrois (Carrois Type Design / bBox Type)
 Project lead: Mozilla Foundation
 
+#### Google Sans Flex
+Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex). Google Sans Flex and Google are trademarks of Google LLC.
+
+#### EB Garamond
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+Designed by Georg Duffner, Octavio Pardo, with contributions from Marc Foley and Deborah Khodanovich 

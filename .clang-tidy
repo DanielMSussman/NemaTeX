@@ -2,5 +2,12 @@ Checks: >
   -*,
   modernize-use-nullptr,
   modernize-use-override,
+  modernize-use-using,
+  modernize-use-auto,
+  modernize-avoid-bind,
+  performance-for-range-copy,
+  performance-move-const-arg,
+  bugprone-use-after-move,
+  cppcoreguidelines-init-variables
 WarningsAsErrors: '*'
 HeaderFilterRegex: 'src/.*'

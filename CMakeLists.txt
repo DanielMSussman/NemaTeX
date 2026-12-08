@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(nematex VERSION 0.13.0
+project(nematex VERSION 0.14.0
     DESCRIPTION "tex82, but different"
     LANGUAGES CXX C)
 

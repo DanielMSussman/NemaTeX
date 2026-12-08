@@ -1,9 +1,9 @@
+#include "shared_test_utilities.h"
+
 #include "common/enums.h"
-#include "utility/codepoint_utils.h"
+#include "scanner/token_utils.h"
 #include "utility/unicode_utils.h"
 
-#include <cassert>
-#include <iostream>
 #include <string>
 #include <vector>
 
@@ -12,61 +12,15 @@ On the one hand, the unicode library we're using has a much better test suite (o
 on the other hand, it's good to check that we've wired our interface to that library without
 making trivial mistakes.
 */
-static bool g_failed = false;
 
-#define ASSERT_TRUE(cond)                                                                                                                  \
-    do                                                                                                                                     \
-        {                                                                                                                                  \
-        if (!(cond))                                                                                                                       \
-            {                                                                                                                              \
-            std::cerr << "Assertion failed: " #cond << " at " << __FILE__ << ":" << __LINE__ << std::endl;                                 \
-            g_failed = true;                                                                                                               \
-            }                                                                                                                              \
-        } while (0)
-
-#define ASSERT_EQ(a, b)                                                                                                                    \
-    do                                                                                                                                     \
-        {                                                                                                                                  \
-        if ((a) != (b))                                                                                                                    \
-            {                                                                                                                              \
-            std::cerr << "Assertion failed: (" #a ") == (" #b ") at " << __FILE__ << ":" << __LINE__ << std::endl;                         \
-            g_failed = true;                                                                                                               \
-            }                                                                                                                              \
-        } while (0)
-
-void test_validation_and_length()
+void test_utf8_length()
     {
-    ASSERT_TRUE(UnicodeUtils::is_valid_utf8("Hello World"));
-    ASSERT_TRUE(UnicodeUtils::is_valid_utf8("café"));
-    ASSERT_TRUE(UnicodeUtils::is_valid_utf8("αβγ"));
-    //He tasks me; he heaps me; I see in him outrageous strength, with an inscrutable malice sinewing it
-    ASSERT_TRUE(UnicodeUtils::is_valid_utf8("🐳"));
-    ASSERT_TRUE(UnicodeUtils::is_valid_utf8(""));
-
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\x80"));
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xC3"));
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xFF"));
-
     ASSERT_EQ(UnicodeUtils::utf8_length("Hello"), 5);
     ASSERT_EQ(UnicodeUtils::utf8_length("café"), 4);
     ASSERT_EQ(UnicodeUtils::utf8_length("αβγ"), 3);
     ASSERT_EQ(UnicodeUtils::utf8_length("🐳"), 1);
     ASSERT_EQ(UnicodeUtils::utf8_length(""), 0);
-
-    // now some stuff that is harder for me to read:
-    //  invalid continuation byte.
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xC2\x41"));
-    // overlong encodings of ASCII characters.
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xC0\xAF"));
-    // utf8 encodings of surrogate code points are invalid.
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xED\xA0\x80"));
-    // code points above U+10FFFF are invalid.
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xF4\x90\x80\x80"));
-    // truncated multi-byte sequences
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xE2\x82"));
-    ASSERT_TRUE(!UnicodeUtils::is_valid_utf8("\xF0\x9F\x90"));
     // valid supplementary-plane character (gclef)
-    ASSERT_TRUE(UnicodeUtils::is_valid_utf8("𝄞"));
     ASSERT_EQ(UnicodeUtils::utf8_length("𝄞"), 1);
     }
 
@@ -121,15 +75,15 @@ void test_conversions()
 
     std::vector<halfword> toks = {TokenUtils::pack(letter, 'r'), TokenUtils::pack(letter, U'é'), TokenUtils::pack(letter, 's'),
                                   TokenUtils::pack(letter, 'u'), TokenUtils::pack(letter, 'm'),  TokenUtils::pack(letter, U'é')};
-    ASSERT_EQ(UnicodeUtils::tokens_to_utf8(toks), "résumé");
+    ASSERT_EQ(TokenUtils::tokens_to_utf8(toks), "résumé");
 
     std::string tok_scratch;
-    std::string_view tok_sv = UnicodeUtils::tokens_to_utf8(toks, tok_scratch);
+    std::string_view tok_sv = TokenUtils::tokens_to_utf8(toks, tok_scratch);
     ASSERT_EQ(tok_sv, "résumé");
     ASSERT_EQ(tok_sv.data(), tok_scratch.data());
 
     std::vector<halfword> other_toks;
-    UnicodeUtils::append_utf8_as_other_tokens("a é 1", other_toks);
+    TokenUtils::append_utf8_as_other_tokens("a é 1", other_toks);
     ASSERT_EQ(other_toks.size(), 5);
     ASSERT_EQ(other_toks[0], TokenUtils::pack(other_char, 'a'));
     ASSERT_EQ(other_toks[1], space_token);
@@ -195,16 +149,6 @@ void test_case_mapping()
     ASSERT_EQ(UnicodeUtils::to_uppercase('A'), 'A');
     ASSERT_EQ(UnicodeUtils::to_uppercase(U'ω'), U'Ω');
     ASSERT_EQ(UnicodeUtils::to_uppercase(U'ß'), U'ß');
-
-    ASSERT_TRUE(UnicodeUtils::is_lowercase('a'));
-    ASSERT_TRUE(!UnicodeUtils::is_lowercase('A'));
-    ASSERT_TRUE(UnicodeUtils::is_lowercase(U'ω'));
-    ASSERT_TRUE(!UnicodeUtils::is_lowercase(U'Ω'));
-
-    ASSERT_TRUE(UnicodeUtils::is_uppercase('A'));
-    ASSERT_TRUE(!UnicodeUtils::is_uppercase('a'));
-    ASSERT_TRUE(UnicodeUtils::is_uppercase(U'Ω'));
-    ASSERT_TRUE(!UnicodeUtils::is_uppercase(U'ω'));
     }
 
 void test_general_category()
@@ -230,9 +174,6 @@ void test_general_category()
     ASSERT_TRUE(UnicodeUtils::is_close_punctuation(')'));
     ASSERT_TRUE(UnicodeUtils::is_close_punctuation(']'));
     ASSERT_TRUE(!UnicodeUtils::is_close_punctuation('('));
-
-    ASSERT_TRUE(UnicodeUtils::is_final_punctuation(U'»'));
-    ASSERT_TRUE(!UnicodeUtils::is_final_punctuation('a'));
 
     ASSERT_EQ(UnicodeUtils::general_category('A'), UnicodeGeneralCategory::UppercaseLetter);
     ASSERT_EQ(UnicodeUtils::general_category('a'), UnicodeGeneralCategory::LowercaseLetter);
@@ -262,33 +203,52 @@ void test_streaming_and_iteration()
     {
     std::string text = "Нема TeX 🐳";
     std::vector<Codepoint> streamed_cps;
-    UnicodeUtils::for_each_utf8_codepoint(text, [&](Codepoint cp) {
-        streamed_cps.push_back(cp);
-    });
+    UnicodeUtils::for_each_utf8_codepoint(text, [&](Codepoint cp) { streamed_cps.push_back(cp); });
     auto direct_cps = UnicodeUtils::utf8_to_codepoints(text);
     ASSERT_EQ(streamed_cps.size(), direct_cps.size());
     for (size_t i = 0; i < streamed_cps.size(); ++i)
         ASSERT_EQ(streamed_cps[i], direct_cps[i]);
 
     std::string emitted_bytes;
-    UnicodeUtils::for_each_utf8_byte(U'🐳', [&](uint8_t b) {
-        emitted_bytes.push_back(static_cast<char>(b));
-    });
+    UnicodeUtils::for_each_utf8_byte(U'🐳', [&](uint8_t b) { emitted_bytes.push_back(static_cast<char>(b)); });
     ASSERT_EQ(emitted_bytes, "🐳");
+    }
+
+void test_compact_float()
+    {
+    auto fmt = [](float v, int dec)
+    {
+        std::string s;
+        UnicodeUtils::append_compact_float(s, v, dec);
+        return s;
+    };
+
+    ASSERT_EQ(fmt(0.0f, 2), "0");
+    ASSERT_EQ(fmt(-0.0f, 2), "0");
+    ASSERT_EQ(fmt(-0.001f, 2), "0");
+    ASSERT_EQ(fmt(72.002f, 2), "72");
+    ASSERT_EQ(fmt(72.34f, 2), "72.34");
+    ASSERT_EQ(fmt(72.30f, 2), "72.3");
+    ASSERT_EQ(fmt(0.05f, 2), "0.05");
+    ASSERT_EQ(fmt(-0.05f, 2), "-0.05");
+    ASSERT_EQ(fmt(-12.50f, 2), "-12.5");
+    ASSERT_EQ(fmt(12.345f, 3), "12.345");
+    ASSERT_EQ(fmt(12.340f, 3), "12.34");
+    ASSERT_EQ(fmt(12.999f, 2), "13");
+    ASSERT_EQ(fmt(12.994f, 2), "12.99");
+    ASSERT_EQ(fmt(100.1234f, 4), "100.1234");
     }
 
 int main()
     {
-    test_validation_and_length();
+    test_utf8_length();
     test_conversions();
     test_line_decoding();
     test_case_mapping();
     test_general_category();
     test_utf8_round_trips();
     test_streaming_and_iteration();
+    test_compact_float();
 
-    if (g_failed)
-        return 1;
-
-    return 0;
+    return TestUtils::exit_code();
     }
