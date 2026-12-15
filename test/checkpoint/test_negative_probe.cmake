@@ -17,7 +17,7 @@ file(WRITE "${DOC_FILE}" "\\newread\\cfgfile\n\\openin\\cfgfile=optional_config.
 
 # cold run while probe is absent
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint probe_test.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi probe_test.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res1
     OUTPUT_VARIABLE out1
@@ -32,7 +32,7 @@ file(SHA256 "${TEST_DIR}/probe_test.dvi" HASH_ABSENT)
 
 # hot run while probe is still absent
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint probe_test.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi probe_test.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res2
     OUTPUT_VARIABLE out2
@@ -51,7 +51,7 @@ endif()
 file(WRITE "${PROBE_FILE}" "% Optional config file now exists\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint probe_test.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi probe_test.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res3
     OUTPUT_VARIABLE out3

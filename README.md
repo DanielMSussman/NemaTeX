@@ -1,4 +1,4 @@
-Note: this repo *does not yet contain the actual source code*. My plan is to actually open source things when I complete everything through milestone 10 (see the rough `notes/README.md` roadmap)
+Note: this repo *does not yet contain the actual source code*. My plan is to actually open source things when I complete everything through milestone 10 (see the rough `notes/README.md` roadmap). Until then, I've started adding some documentation, both in the docs directory and in the readme files scattered throughout the src subdir.
 
 
 # NemaTeX

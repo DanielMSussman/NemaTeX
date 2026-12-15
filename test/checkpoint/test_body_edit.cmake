@@ -12,7 +12,7 @@ set(DOC_FILE "${TEST_DIR}/body_edit.tex")
 file(WRITE "${DOC_FILE}" "\\def\\msg{Initial body sentence.}\n\\checkpointformat\n\\msg\n\\bye\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint body_edit.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi body_edit.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res1
     OUTPUT_VARIABLE out1
@@ -29,7 +29,7 @@ file(SHA256 "${TEST_DIR}/body_edit.dvi" HASH1)
 file(WRITE "${DOC_FILE}" "\\def\\msg{Initial body sentence.}\n\\checkpointformat\nModified body with different text and formulas $x^2+y^2=z^2$.\n\\bye\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint body_edit.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi body_edit.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res2
     OUTPUT_VARIABLE out2

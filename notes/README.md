@@ -4,7 +4,7 @@
 
 The first few milestones are all about incremental refactoring; the guiding principle is that we will start with a working tex82 implementation in c (web2c source?), and incrementally refactor it (as opposed to starting from the TeXBook and a blank slate). At all times we will try to keep the trip test passing, while trying to make the code more modular, more declarative, easier to reason about, etc.
 
-A rough roadmap is spilt into [completed.md](notes/completed.md) for milestones that have been finished (retained out of some duty to the past, or something) and the unfinished milestones below. Adjustments will be made as we go, and the milestones will not be done strictly in order.
+Our rough roadmap is split into [completed.md](notes/completed.md) for milestones that have been finished (retained out of some duty to the past, or something) and the unfinished milestones below. Adjustments will be made as we go, and the milestones will not be done strictly in order.
 
 ## Milestone 10: e-TeX and LaTeX
 
@@ -37,11 +37,15 @@ A rough roadmap is spilt into [completed.md](notes/completed.md) for milestones 
 
 In addition to fixed-layout, we should have semantic html (reflowable text, mathML instead of drawing glyphs, blah blah)
 
-- [ ] semantic HTML output
+- [ ] prereqs and refactoring 
+    - [x] accessibility
+        - [x] semantic spaces instead of SetGlue events
+        - [x] soft hyphens for broken words
+    - [ ] maintenence
+        - [ ] refactor possibly duplicative state-tracking in html and pdf generators
+        - [ ] parallelize html generation
 
-- [ ] cleaning
-    - [ ] refactor possibly duplicative state-tracking in html and pdf generators
-    - [ ] parallelize html generation
+- [ ] semantic HTML output
 
 - [ ] this would be an excellent time to actually set up our tagging tests both for html and pdf. A few sample files are in the `test/tagging` directory to think about.
 
@@ -73,18 +77,17 @@ Naturally, as the engine evolves, I want the ability to shuffle some tasks or id
         - [ ] extract out the math AST noads from the main Memory?
     - [x] continue transitioning to tex_memory iterators as appropriate
 
-
 - [ ] Think about what luatex did... right now we are using a memory word in box nodes (etc) to hold a struct tree root... would could index (also? instead of?) into a side-table registry for nodes in general. 
     - [ ] somewhat related: synctex info
 
 - [ ] tagging correctness: verapdf has worked for a while, but check screen reading, show-pdf-tags, and more
 
-- [ ] audit engine constants
-    - [x] reimplement hash table (current fingerprinting limits cs capacity to 16387)
-    - [x] hyphenation limits
-    - [x] Put the string pool on the heap as a vector
-    - [x] fix the limited `max_halfword` kludge
-    - [ ] other constants
+- [ ] PageIR stuff:
+    - [x] clean up the Page lifecycle (current move-then-reset pattern should be changed to actually reuse vector allocations; page default_reset() doesn't reserve all active side tables, keeps stale metadata, etc). 
+    - [ ] Do we need the std::string allocations in StructureOpenData?
+    - [x] Are we doing extra FontStore lookups in the PdfGenerator (test_font_change_in_buffer and find_glyph_pos_by_id)?
+
+- [ ] see comment in the outputdriver.h about the tagging context refactor
 
 ## Milestone 15: Parallel execution macros
 

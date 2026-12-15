@@ -13,7 +13,7 @@ set(DOC_FILE "${TEST_DIR}/fallback.tex")
 file(WRITE "${DOC_FILE}" "\\def\\foo{bar}\n\\checkpointformat trailingtoken\nFallback Body.\n\\bye\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint fallback.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi fallback.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res
     OUTPUT_VARIABLE out

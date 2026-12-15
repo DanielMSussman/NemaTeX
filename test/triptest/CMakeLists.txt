@@ -2,7 +2,7 @@ setup_test_fixture(
     NAME Setup_TripPhase1
     FIXTURE_NAME TripPhase1Files
     ENVIRONMENT "NEMATEX_TRIP_TEST=1"
-    ARGS "--ini;\\input trip"
+    ARGS "--ini;--dvi;\\input trip"
     OUT_FILE ${NEMATEX_TEST_OUTPUT_DIR}/redirect_output.txt
     MOVE_SRC trip.log
     MOVE_DST ${NEMATEX_TEST_OUTPUT_DIR}/trip_phase1.log
@@ -17,7 +17,7 @@ setup_test_fixture(
     REQUIRES TripPhase1Files
     DEPENDS TripPhase1_log
     ENVIRONMENT "NEMATEX_TRIP_TEST=1"
-    ARGS "--dump-page-ir=${NEMATEX_TEST_OUTPUT_DIR}/trip_ir.txt; &trip  trip"
+    ARGS "--dump-page-ir=${NEMATEX_TEST_OUTPUT_DIR}/trip_ir.txt;--dvi; &trip  trip"
     OUT_FILE ${NEMATEX_TEST_OUTPUT_DIR}/trip.fot
     MOVE_SRC trip.log
     MOVE_DST ${NEMATEX_TEST_OUTPUT_DIR}/trip.log

@@ -28,3 +28,36 @@ setup_test_fixture(
 )
 
 compare_output_test(PageIR_images test_images_ir.txt test_images_ir.txt ../CompareNonNormalizedFiles.cmake ImagesPageIRFiles)
+
+add_executable(test_bidi_page_emitter test_bidi_page_emitter.cpp)
+target_include_directories(test_bidi_page_emitter PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+)
+target_link_libraries(test_bidi_page_emitter PRIVATE
+    Impositor
+    nematex_compile_options
+    nematex_test_utils
+)
+add_test(NAME Test_BidiPageEmitter COMMAND test_bidi_page_emitter)
+
+add_test(
+    NAME PageIR_BidiShipout
+    COMMAND ${CMAKE_COMMAND}
+        -DNEMATEX_EXE=$<TARGET_FILE:nematex>
+        -DPLAIN_FMT=${CMAKE_BINARY_DIR}/plain.fmt
+        -DTEST_DIR=${CMAKE_BINARY_DIR}/bidi_shipout_test
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/test_bidi_shipout.cmake
+)
+
+add_executable(test_ir_line_store test_ir_line_store.cpp)
+target_include_directories(test_ir_line_store PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+)
+target_link_libraries(test_ir_line_store PRIVATE
+    State
+    IR
+    Utils
+    nematex_compile_options
+    nematex_test_utils
+)
+add_test(NAME Test_IRLineStore COMMAND test_ir_line_store)

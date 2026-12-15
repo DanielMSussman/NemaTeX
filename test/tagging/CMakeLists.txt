@@ -44,6 +44,7 @@ add_test(
             ${NEMATEX_TEST_OUTPUT_DIR}/content_stream_tagging.pdf
             --tagged
             --check-structure
+            --check-word-spaces
             --output-log ${NEMATEX_TEST_OUTPUT_DIR}/content_stream_tagging_verify.out
 )
 set_tests_properties(Tagging_ContentStream PROPERTIES
@@ -64,6 +65,8 @@ add_test(
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/verify_content_stream.py
             ${NEMATEX_TEST_OUTPUT_DIR}/content_stream_untagged.pdf
             --untagged
+            --check-word-spaces
+            --check-soft-hyphens
             --output-log ${NEMATEX_TEST_OUTPUT_DIR}/content_stream_untagged_verify.out
 )
 set_tests_properties(Tagging_ContentStreamUntagged PROPERTIES

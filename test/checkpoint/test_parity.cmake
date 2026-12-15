@@ -15,7 +15,7 @@ set(DOC_FILE "${TEST_DIR}/parity.tex")
 file(WRITE "${DOC_FILE}" "\\documentclass{article}\n\\usepackage[papersize={4in,7in},margin=1in]{geometry}\n\\checkpointformat\n\\begin{document}\n\\typeout{PARITY_PAPERWIDTH=\\the\\paperwidth}\n\\typeout{PARITY_PAPERHEIGHT=\\the\\paperheight}\nParity Test with Geometry: Hello World $E=mc^2$.\n\\end{document}\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${LATEX_FMT} --auto-checkpoint parity.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${LATEX_FMT} --auto-checkpoint --dvi parity.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res_cold
     OUTPUT_VARIABLE out_cold

@@ -2,7 +2,7 @@ setup_test_fixture(
     NAME Setup_ETripPhase1
     FIXTURE_NAME ETripPhase1Files
     DEPENDS TripPhase2_dvi
-    ARGS "--ini;*\\input;trip"
+    ARGS "--ini;--dvi;*\\input;trip"
     OUT_FILE ${NEMATEX_TEST_OUTPUT_DIR}/redirect_etrip_output.txt
     MOVE_SRC trip.log
     MOVE_DST ${NEMATEX_TEST_OUTPUT_DIR}/etrip_phase1.log
@@ -13,7 +13,7 @@ setup_test_fixture(
     NAME Setup_ETripPhase2
     FIXTURE_NAME ETripPhase2Files
     REQUIRES ETripPhase1Files
-    ARGS "--dump-page-ir=${NEMATEX_TEST_OUTPUT_DIR}/etrip_ir.txt; &trip \\toksdef\\tokens=0 \\input trip"
+    ARGS "--dump-page-ir=${NEMATEX_TEST_OUTPUT_DIR}/etrip_ir.txt;--dvi; &trip \\toksdef\\tokens=0 \\input trip"
     OUT_FILE ${NEMATEX_TEST_OUTPUT_DIR}/etrip.fot
     MOVE_SRC trip.log
     MOVE_DST ${NEMATEX_TEST_OUTPUT_DIR}/etrip_phase2.log
@@ -24,7 +24,7 @@ setup_test_fixture(
     NAME Setup_ETripPhase3
     FIXTURE_NAME ETripPhase3Files
     REQUIRES ETripPhase2Files
-    ARGS "--ini;*etrip"
+    ARGS "--ini;--dvi;*etrip"
     OUT_FILE ${NEMATEX_TEST_OUTPUT_DIR}/redirect_etrip_phase3_output.txt
     MOVE_SRC etrip.log
     MOVE_DST ${NEMATEX_TEST_OUTPUT_DIR}/etrip_phase3.log
@@ -37,7 +37,7 @@ setup_test_fixture(
     REQUIRES ETripPhase3Files
     ENVIRONMENT "NEMATEX_TRIP_TEST=1"
     IGNORE_FAIL
-    ARGS "&etrip etrip"
+    ARGS "--dvi;&etrip etrip"
     INPUT_FILE ${CMAKE_BINARY_DIR}/empty_input.txt
     OUT_FILE ${NEMATEX_TEST_OUTPUT_DIR}/etrip_final.fot
     MOVE_SRC etrip.log

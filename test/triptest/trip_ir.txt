@@ -42,7 +42,7 @@ Pop
 Push
 MoveDown: y=116090475
 Push
-SetGlue: 262144
+WordSpace: font=0 glyph=none
 MoveRight: x=262144
 SetRule: height=26214 width=655360
 MoveRight: x=32773
@@ -93,11 +93,11 @@ MoveRight: x=144181
 Push
 SetGlyph: font=1 char=A
 Pop
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 Pop
 MoveDown: y=1114112
 Push
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 MoveRight: x=262144
 SetRule: height=26214 width=655360
 MoveRight: x=32773
@@ -148,7 +148,7 @@ MoveRight: x=144181
 Push
 SetGlyph: font=1 char=A
 Pop
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 Pop
 Pop
 
@@ -273,24 +273,24 @@ Commands
 --------------
 MoveDown: y=1001310720
 Push
-SetGlue: 262144
-SetGlue: -65536
-SetGlue: 31391744
+RunBreak
+RunBreak
+WordSpace: font=0 glyph=none
 Push
 Push
 MoveDown: y=-1441792
 Push
-SetGlue: 262144
-SetGlue: 87381
-SetGlue: 240299
-SetGlue: -65536
+RunBreak
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=1441792
 Push
-SetGlue: 262144
-SetGlue: 393216
-SetGlue: -65536
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -299,17 +299,17 @@ Push
 Push
 MoveDown: y=-1441792
 Push
-SetGlue: 262144
-SetGlue: 393216
-SetGlue: -65536
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=1310720
 Push
-SetGlue: 262144
-SetGlue: 196608
-SetGlue: 131072
-SetGlue: -65536
+RunBreak
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -318,39 +318,41 @@ Push
 Push
 MoveDown: y=-1441792
 Push
-SetGlue: 262144
-SetGlue: 393216
-SetGlue: -65536
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=1310720
 Push
-SetGlue: 262144
-SetGlue: 196608
-SetGlue: 131072
-SetGlue: -65536
+RunBreak
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 Pop
 Pop
-SetGlue: 31391744
+WordSpace: font=0 glyph=none
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 Push
-SetGlue: 131072
+RunBreak
 Pop
+DiscBreakOpen
 MoveRight: x=393217
 SetGlyph: font=1 char=A
 MoveRight: x=131072
 SetGlyph: font=1 char=B
+DiscBreakClose
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=C
 Push
@@ -374,10 +376,10 @@ Commands
 --------------
 MoveDown: y=1001179648
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 4653056
+WordSpace: font=1 glyph=none
 MoveRight: x=4653056
 SetGlyph: font=1 char=/
 MoveRight: x=65536
@@ -394,8 +396,8 @@ Pop
 LineBreak: ?
 MoveDown: y=589824
 Push
-SetGlue: 196608
-SetGlue: 5701632
+RunBreak
+WordSpace: font=1 glyph=none
 MoveRight: x=5898241
 SetGlyph: font=1 char=A
 MoveRight: x=131072
@@ -406,8 +408,8 @@ Pop
 LineBreak: ?
 MoveDown: y=524288
 Push
-SetGlue: 196608
-SetGlue: 5701632
+RunBreak
+WordSpace: font=1 glyph=none
 MoveRight: x=5898241
 SetGlyph: font=1 char=A
 MoveRight: x=131072
@@ -418,8 +420,8 @@ Pop
 LineBreak: ?
 MoveDown: y=589824
 Push
-SetGlue: 196608
-SetGlue: 5505024
+RunBreak
+WordSpace: font=1 glyph=none
 MoveRight: x=5701633
 SetGlyph: font=1 char=A
 MoveRight: x=131072
@@ -431,8 +433,8 @@ Pop
 LineBreak: ?
 MoveDown: y=589824
 Push
-SetGlue: 196608
-SetGlue: 5701632
+RunBreak
+WordSpace: font=1 glyph=none
 MoveRight: x=5898241
 SetGlyph: font=1 char=A
 MoveRight: x=131072
@@ -447,57 +449,62 @@ MoveRight: x=1
 SetGlyph: font=1 char=A
 MoveRight: x=131072
 SetGlyph: font=1 char=B
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 MoveRight: x=262144
 SetGlyph: font=1 char=a
 SetGlyph: font=1 char=B
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 Pop
 LineBreak: ?
 MoveDown: y=2031616
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 6225920
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
+RunBreak
 MoveRight: x=262144
 SetGlyph: font=1 char=-
-SetGlue: 6619137
+WordSpace: font=1 glyph=none
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=C
-SetGlue: -3276800
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=C
-SetGlue: 6094848
+WordSpace: font=1 glyph=none
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 Push
+RunBreak
+RunBreak
 Pop
-SetGlue: -5439488
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
-SetGlue: 6225920
+RunBreak
+WordSpace: font=1 glyph=none
 MoveRight: x=6422529
 SetGlyph: font=1 char=A
 Pop
@@ -518,36 +525,40 @@ Commands
 --------------
 MoveDown: y=1001179648
 Push
-SetGlue: 196608
+RunBreak
+DiscBreakOpen
 MoveRight: x=262145
 SetGlyph: font=1 char=-
-SetGlue: 851968
+DiscBreakClose
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=262144
 SetGlyph: font=1 char=-
+DiscBreakOpen
 SetGlyph: font=1 char=-
-SetGlue: 1310721
+DiscBreakClose
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=327680
 SetGlyph: font=1 char=-
 SetGlyph: font=1 char=-
 MoveRight: x=65536
 SetGlyph: font=1 char=A
-SetGlue: 1179649
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=851968
 Push
-SetGlue: 491520
-SetGlue: 491520
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 
@@ -566,7 +577,8 @@ Commands
 --------------
 MoveDown: y=639342208
 Push
-SetGlue: 196608
+RunBreak
+RunBreak
 Push
 Push
 Push
@@ -592,31 +604,33 @@ MoveDown: y=-262144
 SetGlyph: font=1 char=b
 Pop
 Pop
-SetGlue: 36408
+RunBreak
 MoveRight: x=1078433
 SetGlyph: font=1 char=/
-SetGlue: 18204
-SetGlue: 36408
+RunBreak
+RunBreak
 MoveRight: x=54612
 SetGlyph: font=1 char=A
-SetGlue: -72816
+RunBreak
 MoveRight: x=-7280
 SetGlyph: font=2 char=-
 SetGlyph: font=2 char=-
-SetGlue: -72816
+RunBreak
 MoveRight: x=-72816
 SetGlyph: font=1 char=A
-SetGlue: 36408
+RunBreak
 MoveRight: x=36408
 SetGlyph: font=1 char=/
-SetGlue: 36408
+RunBreak
 MoveRight: x=36408
 SetGlyph: font=1 char=A
-SetGlue: 112866
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=4912743
 Push
+RunBreak
 Push
 Push
 MoveRight: x=983045
@@ -658,7 +672,7 @@ Push
 MoveDown: y=268698
 SetGlyph: font=1 char=-
 Pop
-SetGlue: 18204
+RunBreak
 Push
 MoveRight: x=-310131
 MoveDown: y=-1098548
@@ -678,7 +692,7 @@ Push
 MoveDown: y=-65535
 SetGlyph: font=3 char=A
 Pop
-SetGlue: 18204
+RunBreak
 MoveRight: x=411421
 SetGlyph: font=3 char=A
 Push
@@ -696,14 +710,14 @@ Pop
 Pop
 LineBreak: ?
 Pop
-SetGlue: -36408
+RunBreak
 Push
 MoveDown: y=-1179648
 Push
-SetGlue: 32768
+RunBreak
 MoveRight: x=1798972
 SetGlyph: font=2 char=C
-SetGlue: 32768
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=1179648
@@ -716,7 +730,7 @@ Pop
 Pop
 LineBreak: ?
 Pop
-SetGlue: -36408
+RunBreak
 Push
 Push
 Push
@@ -728,14 +742,14 @@ Pop
 LineBreak: ?
 MoveDown: y=524288
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=2057476
 SetGlyph: font=2 char=C
-SetGlue: 196608
+RunBreak
 Pop
 LineBreak: ?
 Pop
-SetGlue: -36408
+RunBreak
 Push
 Push
 Push
@@ -796,10 +810,10 @@ Push
 Push
 MoveDown: y=-1425409
 Push
-SetGlue: 71763
+RunBreak
 MoveRight: x=543623
 SetGlyph: font=3 char=A
-SetGlue: 71763
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=2451048
@@ -827,10 +841,10 @@ MoveDown: y=196608
 PutRule: height=32768 width=393217
 MoveDown: y=1081344
 Push
-SetGlue: 1
+RunBreak
 MoveRight: x=1
 SetGlyph: font=3 char=B
-SetGlue: 1
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -864,8 +878,8 @@ Pop
 Push
 MoveDown: y=-786432
 Push
-SetGlue: 163836
-SetGlue: 18204
+RunBreak
+RunBreak
 MoveRight: x=1590412
 SetGlyph: font=1 char=B
 Pop
@@ -883,7 +897,7 @@ MoveDown: y=-65535
 SetGlyph: font=3 char=a
 Pop
 Pop
-SetGlue: 18204
+RunBreak
 MoveRight: x=2204340
 SetGlyph: font=1 char=A
 Pop
@@ -955,17 +969,17 @@ SetGlyph: font=1 char=t
 MoveRight: x=196608
 SetGlyph: font=1 char=q
 SetGlyph: font=1 char=p
-SetGlue: -72816
+RunBreak
 MoveRight: x=-72816
 SetGlyph: font=1 char=u
 Pop
 LineBreak: ?
 MoveDown: y=1048576
 Push
-SetGlue: 48789
+RunBreak
 MoveRight: x=245397
 SetRule: height=589824 width=26214
-SetGlue: 48789
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -1007,18 +1021,18 @@ Push
 MoveRight: x=1
 MoveDown: y=-65536
 Special: length= 3
-SetGlue: 262144
+WordSpace: font=0 glyph=none
 Pop
-SetGlue: 5636096
-Pop
-LineBreak: ?
-MoveDown: y=655360
-Push
+WordSpace: font=0 glyph=none
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+Pop
+LineBreak: ?
+MoveDown: y=655360
+Push
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=983040
@@ -1026,7 +1040,7 @@ Push
 Push
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 18204
+RunBreak
 Push
 Push
 MoveRight: x=83740
@@ -1051,7 +1065,7 @@ Pop
 Pop
 Pop
 Push
-SetGlue: 327672
+RunBreak
 Push
 MoveDown: y=589825
 Push
@@ -1061,7 +1075,7 @@ SetGlyph: font=1 char=a
 Pop
 LineBreak: ?
 Pop
-SetGlue: -3779964
+RunBreak
 Pop
 Pop
 LineBreak: ?
@@ -1081,17 +1095,18 @@ Commands
 --------------
 MoveDown: y=1001179648
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 373830
+WordSpace: font=1 glyph=none
 MoveRight: x=373830
 SetGlyph: font=1 char=130
-SetGlue: 5589946
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
+RunBreak
 Pop
 LineBreak: ?
 
@@ -1112,13 +1127,13 @@ MoveDown: y=1001179648
 Push
 MoveDown: y=-262144
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 131072
+WordSpace: font=1 glyph=none
 MoveRight: x=131072
 SetGlyph: font=1 char=A
-SetGlue: 131072
+WordSpace: font=1 glyph=none
 MoveRight: x=131072
 SetGlyph: font=1 char=A
 MoveDown: y=65536
@@ -1127,33 +1142,33 @@ Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 196608
+WordSpace: font=1 glyph=none
 MoveRight: x=196608
 SetGlyph: font=1 char=A
 Pop
 LineBreak: ?
 MoveDown: y=131072
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 131072
+WordSpace: font=1 glyph=none
 MoveRight: x=131072
 SetGlyph: font=1 char=A
-SetGlue: 131072
+WordSpace: font=1 glyph=none
 MoveRight: x=131072
 SetGlyph: font=1 char=A
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 196608
+WordSpace: font=1 glyph=none
 MoveRight: x=196608
 SetGlyph: font=1 char=A
 Pop
@@ -1163,12 +1178,12 @@ MoveDown: y=720896
 Push
 MoveDown: y=-655360
 Push
-SetGlue: 65536
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 657817
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -1176,12 +1191,13 @@ MoveDown: y=655360
 Push
 MoveDown: y=-262144
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196609
 SetGlyph: font=1 char=A
-SetGlue: 370426
-SetGlue: 370426
-SetGlue: 5419533
+RunBreak
+WordSpace: font=1 glyph=none
+WordSpace: font=1 glyph=none
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -1189,19 +1205,21 @@ MoveDown: y=720896
 Push
 MoveDown: y=-32767
 Push
-SetGlue: 196608
-SetGlue: 362303
+RunBreak
+WordSpace: font=1 glyph=none
+RunBreak
 Push
 MoveRight: x=198462
 MoveDown: y=-163841
 SetGlyph: font=1 char=B
 Pop
+RunBreak
 MoveRight: x=558912
 SetGlyph: font=1 char=A
 SetGlyph: font=1 char=A
-SetGlue: 362303
-SetGlue: 362303
-SetGlue: 5007940
+WordSpace: font=1 glyph=none
+WordSpace: font=1 glyph=none
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -1221,46 +1239,46 @@ Commands
 --------------
 MoveDown: y=1001179648
 Push
-SetGlue: -104177
+RunBreak
 Push
 MoveRight: x=-104176
 SetGlyph: font=1 char=B
 Push
 MoveDown: y=-1310720
 Push
-SetGlue: 1118806
-SetGlue: -1118806
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 1118806
-SetGlue: -1118806
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=196608
 SetGlyph: font=1 char=A
-SetGlue: 6225920
+RunBreak
 Pop
 LineBreak: ?
 Pop
-SetGlue: 262143
+WordSpace: font=1 glyph=none
 Pop
-SetGlue: -104177
-SetGlue: -104177
+RunBreak
+RunBreak
 Push
 Push
 MoveDown: y=622591
 Push
 MoveDown: y=458752
 Push
-SetGlue: 196608
+RunBreak
 MoveRight: x=6895421
 SetGlyph: font=1 char=A
-SetGlue: 6225920
+RunBreak
 Pop
 LineBreak: ?
 Pop
@@ -1268,40 +1286,40 @@ Pop
 Push
 Pop
 Pop
-SetGlue: 294911
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: -104177
+RunBreak
 Push
-SetGlue: 262144
-SetGlue: 262144
+WordSpace: font=1 glyph=none
+WordSpace: font=1 glyph=none
 MoveRight: x=420112
 SetGlyph: font=1 char=b
-SetGlue: 262144
-SetGlue: 11652653
-SetGlue: 262144
+WordSpace: font=1 glyph=none
+RunBreak
+WordSpace: font=1 glyph=none
 MoveRight: x=12176941
 SetGlyph: font=1 char=b
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 Pop
-SetGlue: -104177
-SetGlue: -104177
-SetGlue: 294911
-SetGlue: -104177
+RunBreak
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: -104177
-SetGlue: -104177
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 Push
-SetGlue: -104177
-SetGlue: -104177
-SetGlue: -104177
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 
@@ -1320,67 +1338,67 @@ Commands
 --------------
 MoveDown: y=1179648
 Push
-SetGlue: 196608
-SetGlue: 341477
-SetGlue: 341477
-SetGlue: 341477
-SetGlue: 341477
-SetGlue: 341477
-SetGlue: 341477
-SetGlue: 341477
-SetGlue: 3966653
+RunBreak
+WordSpace: font=0 glyph=none
+WordSpace: font=0 glyph=none
+WordSpace: font=0 glyph=none
+WordSpace: font=0 glyph=none
+WordSpace: font=0 glyph=none
+WordSpace: font=0 glyph=none
+WordSpace: font=0 glyph=none
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
+RunBreak
 Push
 MoveRight: x=196608
 MoveDown: y=-537395
 SetGlyph: font=2 char=M
 Pop
-SetGlue: 6095503
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=203921760
 Push
-SetGlue: 196608
-SetGlue: 6356992
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=203921760
 Push
-SetGlue: 196608
+RunBreak
 Push
 MoveRight: x=196608
 SetGlyph: font=1 char=t
 SetGlyph: font=1 char=t
 Pop
-SetGlue: 6356992
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: -42228
-SetGlue: -42228
-SetGlue: -42228
-SetGlue: -42228
+RunBreak
+RunBreak
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: -42228
-SetGlue: -42228
-SetGlue: -42228
+RunBreak
+RunBreak
+RunBreak
 Push
-SetGlue: 262144
+WordSpace: font=1 glyph=none
 Pop
-SetGlue: -42228
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=232364531
 Push
-SetGlue: 393216
+WordSpace: font=1 glyph=none
 Push
 Push
 MoveRight: x=393216
@@ -1390,7 +1408,7 @@ Pop
 Push
 Pop
 Pop
-SetGlue: -1
+RunBreak
 Push
 Push
 MoveDown: y=-1376253
@@ -1466,36 +1484,37 @@ Pop
 Pop
 MoveRight: x=135463022
 SetGlyph: font=1 char=A
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=9227503
 Push
-SetGlue: 196608
-SetGlue: 6356992
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 1009
-SetGlue: 1009
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 1009
-SetGlue: 1009
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 1009
-SetGlue: 1009
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=655360
 Push
-SetGlue: 196608
-SetGlue: 6330778
+RunBreak
+RunBreak
 Pop
 LineBreak: ?
 MoveDown: y=26214

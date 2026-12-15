@@ -15,7 +15,7 @@ file(WRITE "${MACRO_FILE}" "\\def\\mymacro{Version1}\n")
 file(WRITE "${DOC_FILE}" "\\input local_macro.tex\n\\checkpointformat\nMacro: \\mymacro.\n\\bye\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint dep_test.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi dep_test.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res1
     OUTPUT_VARIABLE out1
@@ -32,7 +32,7 @@ file(SHA256 "${TEST_DIR}/dep_test.dvi" HASH1)
 file(WRITE "${MACRO_FILE}" "\\def\\mymacro{Version2Modified}\n")
 
 execute_process(
-    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint dep_test.tex
+    COMMAND "${NEMATEX_EXE}" --fmt=${PLAIN_FMT} --auto-checkpoint --dvi dep_test.tex
     WORKING_DIRECTORY "${TEST_DIR}"
     RESULT_VARIABLE res2
     OUTPUT_VARIABLE out2
